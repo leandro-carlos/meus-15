@@ -30,3 +30,9 @@ Instagram, WhatsApp e Pix/cópia usam SVGs da biblioteca instalada, acompanhados
 O retorno para serviços e produtos agora é um botão com borda e seta `ArrowLeftIcon`, usando `@phosphor-icons/react` solicitado pelo usuário. A mudança está no componente compartilhado `BackToItems`, alcançando detalhes, cadastro e edição. Build/typecheck e teste de navegação para `/itens` passaram. Os demais ícones existentes não foram migrados neste ajuste.
 
 A cópia de Pix agora emite um toast no canto inferior direito, por Snackbar/Alert já instalados, dentro do componente de contatos compartilhado. Sucesso e erro não alimentam mais o banner da página. O toast fecha em seis segundos, permite fechar manualmente e renova o prazo a cada cópia. Avisos financeiros e de cadastro permanecem no comportamento anterior. Build/typecheck e teste de navegador para posição, ausência de reflow, fechamento e falha de clipboard passaram.
+
+## Exportação da lista — 2026-12-30
+
+Usuário ampliou o escopo para exportar Serviços e produtos em PDF e Excel (.xlsx). Botão `Exportar` ao lado de `Adicionar item`, com menu e SVGs Phosphor. Exporta os itens retornados pelos filtros atuais, com categoria, fornecedor, telefone, situação, contratado, pago e saldo. Totais incluem apenas ativos; cancelados permanecem identificados nas linhas. Arquivos incluem filtros e data/hora de São Paulo; não incluem anexos ou histórico. Geração local no navegador, bibliotecas sob demanda e toast inferior direito em caso de falha.
+
+Build/typecheck do frontend, três testes de relatório/arquivos e um fluxo Chromium desktop/celular passaram. O PDF foi renderizado e inspecionado; o XLSX foi reaberto por leitor independente, com valores monetários numéricos e textos preservados sem fórmulas. Não houve alterações em dados reais nem no backend. Excel desktop e Safari não foram exercitados neste refinamento.

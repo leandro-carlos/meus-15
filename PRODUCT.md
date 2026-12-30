@@ -24,7 +24,7 @@ Entrar, conferir vencimentos, abrir uma contratação, registrar o pagamento e s
 
 ## Capabilities and Constraints
 
-Escopo P01–P20 do documento docs/referencia.md. Sem cadastro público, recuperação de senha, múltiplas festas, importação, orçamento máximo, e-mail, PWA, offline ou exportações. Cadastros iniciam vazios. Datas de calendário em America/Sao_Paulo; dinheiro em centavos inteiros. Cancelados ficam fora dos totais ativos; devoluções e prejuízos separados. Descontos abaixo do pago são bloqueados. Excluir fornecedor/categoria preserva itens sem vínculo. Distribuição prioriza parcelas com data, depois sem data, com desempate por ordem. Essas regras abertas foram aprovadas pelo usuário em 2026-12-29.
+Escopo P01–P20 do documento docs/referencia.md, ampliado a pedido do usuário em 2026-12-30 para exportar a lista filtrada de serviços e produtos em PDF e Excel (.xlsx). Sem cadastro público, recuperação de senha, múltiplas festas, importação, orçamento máximo, e-mail, PWA ou offline. Cadastros iniciam vazios. Datas de calendário em America/Sao_Paulo; dinheiro em centavos inteiros. Cancelados ficam fora dos totais ativos; devoluções e prejuízos separados. Descontos abaixo do pago são bloqueados. Excluir fornecedor/categoria preserva itens sem vínculo. Distribuição prioriza parcelas com data, depois sem data, com desempate por ordem. Essas regras abertas foram aprovadas pelo usuário em 2026-12-29.
 
 ## Brand Commitments
 

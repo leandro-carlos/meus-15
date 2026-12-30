@@ -14,4 +14,4 @@ Node.js 24 LTS, TypeScript, npm workspaces; React, Vite, Material UI, React Hook
 
 ## Limites
 
-Escopo P01–P20. Fora: múltiplas festas, perfis adicionais, importação, pagamentos bancários, e-mail, PWA, offline e exportações. Sem acesso público ou publicação autorizada.
+Escopo P01–P20, ampliado pelo usuário em 2026-12-30 para exportação da lista filtrada de serviços e produtos em PDF e Excel (.xlsx). Fora: múltiplas festas, perfis adicionais, importação, pagamentos bancários, e-mail, PWA e offline. A exportação não inclui anexos nem histórico de movimentações. Sem acesso público ou publicação autorizada.

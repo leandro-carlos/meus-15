@@ -29,6 +29,7 @@ import {
 import { useData } from "../lib/api";
 import { money } from "../lib/format";
 import { Empty, Failure, Loading, PageTitle } from "../components/common";
+import { ExportItems } from "../components/ExportItems";
 
 export default function Items() {
   const [params, setParams] = useSearchParams();
@@ -55,7 +56,28 @@ export default function Items() {
       <PageTitle
         title="Serviços e produtos"
         description="Cada contratação, seus pagamentos e tudo o que falta cuidar."
-        action={add}
+        action={
+          <Stack
+            direction="row"
+            sx={{ gap: 1, flexWrap: "wrap", flexShrink: 0 }}
+          >
+            <ExportItems
+              items={items.data ?? []}
+              categories={categories.data ?? []}
+              suppliers={suppliers.data ?? []}
+              params={params}
+              disabled={
+                items.isFetching ||
+                categories.isFetching ||
+                suppliers.isFetching ||
+                !!items.error ||
+                !!categories.error ||
+                !!suppliers.error
+              }
+            />
+            {add}
+          </Stack>
+        }
       />
       <Paper variant="outlined" className="panel">
         <Stack
