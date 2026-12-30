@@ -16,9 +16,13 @@ Concluído em 2026-12-30: backend, frontend, pacote compartilhado, documentaçã
 
 - Frontend em http://localhost:5173, API em 127.0.0.1:3001 e PostgreSQL do projeto em 127.0.0.1:15435. A porta antiga 55435 foi reservada pelo Windows após reinicialização; o volume foi preservado.
 - `.env` privado configurado localmente, sem segredos versionados. Os bancos de teste são separados do banco real.
-- Banco real verificado com zero proprietários e zero itens. O usuário cria sua conta por `npm run owner:create`, conforme o README; não há senha padrão na aplicação.
+- Proprietário real criado posteriormente por solicitação explícita do usuário; login e sessão verificados. Credenciais não foram gravadas no repositório. Não há senha padrão na aplicação.
 - Quantidade e valor unitário são preservados após criar o item; renegociar por ajustes. Exclusão de anexos conserva os originais privados para auditoria e contabiliza os bytes.
 
 ## Limites
 
 Sem publicação, teste de restauração de backup, teste de carga ou validação em aparelho iPhone/Safari. Resultados e evidências detalhados em .specs/codebase/TESTING.md. Nenhuma etapa de implementação está pendente.
+
+## Refinamento de contatos — 2026-12-30
+
+Instagram, WhatsApp e Pix/cópia usam SVGs da biblioteca instalada, acompanhados dos valores reais do fornecedor. `SupplierContacts` compartilhado nos detalhes e na lista preserva links, mensagens de sucesso e erros de cópia. Build/typecheck e teste de navegador focado passaram, com capturas desktop/celular. Não houve mudança nos dados reais ou no backend.

@@ -57,6 +57,7 @@ import {
   StatusChip,
 } from "../components/common";
 import { Attachments } from "../components/Attachments";
+import { SupplierContacts } from "../components/SupplierContacts";
 const dateProps = {
   slotProps: {
     inputLabel: {
@@ -111,11 +112,6 @@ export default function ItemDetail() {
   const totals = summarizeItem(item);
   const active = item.status === "active";
   const supplier = suppliers.data?.find((row) => row.id === item.supplierId);
-  const phoneDigits = supplier?.phone.replace(/\D/g, "") ?? "";
-  const whatsappPhone =
-    phoneDigits.length === 10 || phoneDigits.length === 11
-      ? `55${phoneDigits}`
-      : phoneDigits;
   const category = categories.data?.find((row) => row.id === item.categoryId);
   const success = (text: string) => {
     setError(null);
@@ -299,69 +295,12 @@ export default function ItemDetail() {
           </Box>
           {supplier && (
             <>
-              <Stack
-                direction="row"
-                sx={{
-                  gap: 1,
-                  flexWrap: "wrap",
-                }}
-              >
-                {supplier.phone && (
-                  <>
-                    <Button
-                      component="a"
-                      href={`tel:${supplier.phone.replace(/[^+\d]/g, "")}`}
-                    >
-                      Ligar: {supplier.phone}
-                    </Button>
-                    <Button
-                      component="a"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      href={`https://wa.me/${whatsappPhone}`}
-                    >
-                      WhatsApp
-                    </Button>
-                  </>
-                )}
-                {supplier.email && (
-                  <Button component="a" href={`mailto:${supplier.email}`}>
-                    {supplier.email}
-                  </Button>
-                )}
-                {supplier.instagram && (
-                  <Button
-                    component="a"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href={
-                      supplier.instagram.startsWith("https://")
-                        ? supplier.instagram
-                        : `https://instagram.com/${supplier.instagram.replace(/^@/, "")}`
-                    }
-                  >
-                    Instagram
-                  </Button>
-                )}
-                {supplier.pixKey && (
-                  <Button
-                    onClick={() =>
-                      void navigator.clipboard
-                        .writeText(supplier.pixKey)
-                        .then(() => success("Chave Pix copiada."))
-                        .catch(() =>
-                          setError(
-                            new Error(
-                              "Não foi possível copiar. Selecione a chave Pix exibida abaixo.",
-                            ),
-                          ),
-                        )
-                    }
-                  >
-                    Copiar chave Pix
-                  </Button>
-                )}
-              </Stack>
+              <SupplierContacts
+                supplier={supplier}
+                onNotice={(message, isError) =>
+                  isError ? setError(new Error(message)) : success(message)
+                }
+              />
               {supplier.pixKey && (
                 <Typography
                   sx={{

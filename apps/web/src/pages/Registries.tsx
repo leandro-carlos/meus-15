@@ -29,6 +29,7 @@ import {
 import { useCommand, useData } from "../lib/api";
 import { maskPhone, maskTaxId } from "../lib/format";
 import { Empty, Failure, Loading, PageTitle } from "../components/common";
+import { SupplierContacts } from "../components/SupplierContacts";
 
 export function SupplierForm({
   initial,
@@ -242,76 +243,6 @@ function RegistryEditor({
         )}
       </DialogContent>
     </Dialog>
-  );
-}
-
-function SupplierContacts({
-  supplier,
-  onNotice,
-}: {
-  supplier: Supplier;
-  onNotice: (message: string, error?: boolean) => void;
-}) {
-  const digits = supplier.phone.replace(/\D/g, "");
-  const whatsapp =
-    digits.length === 10 || digits.length === 11 ? `55${digits}` : digits;
-  const instagram = supplier.instagram.startsWith("https://")
-    ? supplier.instagram
-    : `https://www.instagram.com/${supplier.instagram.replace(/^@/, "")}/`;
-  return (
-    <Stack direction="row" sx={{ flexWrap: "wrap", gap: 0.5 }}>
-      {supplier.phone && (
-        <>
-          <Button
-            size="small"
-            href={`tel:${supplier.phone.startsWith("+") ? "+" : ""}${digits}`}
-          >
-            Ligar
-          </Button>
-          <Button
-            size="small"
-            href={`https://wa.me/${whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp
-          </Button>
-        </>
-      )}
-      {supplier.email && (
-        <Button size="small" href={`mailto:${supplier.email}`}>
-          Enviar e-mail
-        </Button>
-      )}
-      {supplier.instagram && (
-        <Button
-          size="small"
-          href={instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Instagram
-        </Button>
-      )}
-      {supplier.pixKey && (
-        <Button
-          size="small"
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(supplier.pixKey);
-              onNotice("Chave Pix copiada.");
-            } catch {
-              onNotice(
-                "Não foi possível copiar. Selecione a chave Pix nos detalhes do fornecedor.",
-                true,
-              );
-            }
-          }}
-        >
-          Copiar chave Pix
-        </Button>
-      )}
-    </Stack>
   );
 }
 
