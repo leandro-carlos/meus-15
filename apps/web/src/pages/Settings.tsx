@@ -188,11 +188,11 @@ export default function Settings() {
                   select
                   fullWidth
                   {...field}
-                  helperText="Autom?tico acompanha a apar?ncia do dispositivo."
+                  helperText="Automático acompanha a aparência do dispositivo."
                 >
                   <MenuItem value="light">Claro</MenuItem>
                   <MenuItem value="dark">Escuro</MenuItem>
-                  <MenuItem value="system">Autom?tico</MenuItem>
+                  <MenuItem value="system">Automático</MenuItem>
                 </TextField>
               )}
             />
