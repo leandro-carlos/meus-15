@@ -89,6 +89,10 @@ test("contatos exibem SVG e valores cadastrados nas duas telas, sem perder links
     fullPage: true,
     animations: "disabled",
   });
+  await page
+    .getByRole("link", { name: "Voltar para serviços e produtos", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/itens$/);
 
   const longKey = "financeiro.fornecedor.exemplo@example.com";
   const changed = await page.request.patch(

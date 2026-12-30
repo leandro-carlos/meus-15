@@ -26,3 +26,5 @@ Sem publicação, teste de restauração de backup, teste de carga ou validaçã
 ## Refinamento de contatos — 2026-12-30
 
 Instagram, WhatsApp e Pix/cópia usam SVGs da biblioteca instalada, acompanhados dos valores reais do fornecedor. `SupplierContacts` compartilhado nos detalhes e na lista preserva links, mensagens de sucesso e erros de cópia. Build/typecheck e teste de navegador focado passaram, com capturas desktop/celular. Não houve mudança nos dados reais ou no backend.
+
+O retorno para serviços e produtos agora é um botão com borda e seta `ArrowLeftIcon`, usando `@phosphor-icons/react` solicitado pelo usuário. A mudança está no componente compartilhado `BackToItems`, alcançando detalhes, cadastro e edição. Build/typecheck e teste de navegação para `/itens` passaram. Os demais ícones existentes não foram migrados neste ajuste.

@@ -9,6 +9,7 @@ import {
   Typography,
 } from "@mui/material";
 import { Link } from "react-router-dom";
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft";
 import { STATUS_LABELS } from "../lib/format";
 
 export function PageTitle({
@@ -99,7 +100,20 @@ export function StatusChip({ status }: { status: keyof typeof STATUS_LABELS }) {
 }
 export function BackToItems() {
   return (
-    <Button component={Link} to="/itens" sx={{ mb: 2, px: 0 }}>
+    <Button
+      component={Link}
+      to="/itens"
+      variant="outlined"
+      startIcon={
+        <ArrowLeftIcon
+          size={20}
+          weight="bold"
+          aria-hidden="true"
+          focusable="false"
+        />
+      }
+      sx={{ mb: 2 }}
+    >
       Voltar para serviços e produtos
     </Button>
   );
