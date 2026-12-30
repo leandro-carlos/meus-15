@@ -4,14 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "vite",
     "build": "tsc -p tsconfig.json && vite build",
-    "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
+    "@fontsource/marcellus": "6.0.0",
+    "@fontsource/nunito-sans": "6.0.1",
     "@hookform/resolvers": "7.1.0",
     "@meus-15/shared": "0.1.0",
     "@mui/icons-material": "9.6.0",
