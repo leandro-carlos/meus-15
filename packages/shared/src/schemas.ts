@@ -45,13 +45,13 @@ export const cancellationInputSchema = z.object({ date: dateSchema, reason: z.st
 export const refundInputSchema = cancellationInputSchema.extend({ amount: moneySchema.positive() });
 
 function validTaxId(value: string) {
-  const digits = value.replace(/\D/g, '');
-  if (!/^\d{11}$|^\d{14}$/.test(digits) || /^(\d)\1+$/.test(digits) || /[^\d.\-/\s]/.test(value)) return false;
+  const digits = value.replace(/[.\-/\s]/g, '');
+  if (!/^(?:\d{11}|[A-Z\d]{12}\d{2})$/.test(digits) || /^(\d)\1+$/.test(digits)) return false;
   const check = (length: number) => {
     let sum = 0;
     for (let i = 0; i < length; i++) {
       const weight = digits.length === 11 ? length + 1 - i : (length - 1 - i) % 8 + 2;
-      sum += Number(digits[i]) * weight;
+      sum += (digits.charCodeAt(i) - 48) * weight;
     }
     const remainder = sum % 11;
     return Number(digits[length]) === (remainder < 2 ? 0 : 11 - remainder);
@@ -63,7 +63,7 @@ export const supplierInputSchema = z.object({
   phone: optionalText.refine(value => !value || (/^[+\d\s().-]+$/.test(value) && value.replace(/\D/g, '').length >= 10 && value.replace(/\D/g, '').length <= 15), 'Telefone inválido'),
   email: optionalText.refine(value => !value || z.string().email().safeParse(value).success, 'E-mail inválido'),
   instagram: optionalText.refine(value => !value || /^@?[a-zA-Z0-9._]{1,30}$/.test(value) || /^https:\/\/(www\.)?instagram\.com\/[a-zA-Z0-9._]+\/?$/.test(value), 'Instagram inválido'),
-  taxId: optionalText.refine(value => !value || validTaxId(value), 'CPF ou CNPJ inválido'),
+  taxId: optionalText.transform(value => value.toUpperCase()).refine(value => !value || validTaxId(value), 'CPF ou CNPJ inválido'),
   address: optionalText, pixKey: optionalText, notes: optionalText,
 });
 export const categoryInputSchema = z.object({ name });
