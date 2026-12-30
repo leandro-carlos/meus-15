@@ -25,3 +25,7 @@ Fonte: ../../../../docs/referencia.md. Este arquivo indexa requisitos sem substi
 ## Regras complementares aprovadas
 
 Desconto abaixo do pago é rejeitado. Alterações de quantidade após pagamento serão bloqueadas para preservar original; renegociar por ajustes. Parcelas sem data depois das datadas, desempate por ordem. Periodicidades semanais, quinzenais e mensais, com fim de mês ajustado ao último dia válido. Totais mensais usam vencimentos daquele mês, atrasados em indicador separado. Gastos por categoria representam contratado ativo. Datas sem vencimento não entram em previsão mensal. Cota global e quantidade de arquivos não serão inventadas; limites individuais do MD são obrigatórios.
+
+## Limites documentados da implementação
+
+Quantidade e valor unitário são imutáveis após a criação, inclusive antes do primeiro pagamento. A edição mantém os demais dados disponíveis, e alterações financeiras usam os ajustes com histórico. Anexos excluídos são ocultados, mas seus originais continuam no armazenamento privado e no total de bytes para auditoria. Armazenamento local privado foi escolhido entre as propostas do MD; publicação e restauração de backup não fazem parte da verificação local concluída.

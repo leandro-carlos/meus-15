@@ -12,3 +12,19 @@
 ## Gates
 
 Quick: npm test. Build: npm run typecheck e npm run build. Full: testes unitários + integração PostgreSQL + navegador. Nenhum teste pode ser excluído ou enfraquecido para passar. Dados de teste ficam em banco próprio e nunca em dados reais.
+
+## Resultado final — 2026-12-30
+
+- `npm run typecheck`: passou nos três workspaces.
+- `npm run build`: passou; Vite mantém um aviso de tamanho para o bloco inicial de aproximadamente 503 kB (162 kB gzip). Rotas são carregadas sob demanda, e somente as fontes latinas usadas são incluídas.
+- `npm test`: 43 testes passaram, sem exclusão ou skip: 28 de regras/schemas compartilhados, 12 de API com PostgreSQL real e 3 de entrada/arquivos no frontend.
+- `npm run test:e2e`: quatro fluxos Chromium passaram. Cobrem distribuição única de R$ 1.200 em três parcelas, remoção do vencimento, correção/exclusão lógica, preservação e proteção do comprovante, renegociação, cancelamento/devolução, configurações persistidas, filtros, fornecedor rápido, crédito exclusivo e acréscimo confirmado.
+- Reexecução focada do fluxo de celular passou após ajustar a captura. Asserts verificam os três totais e o título dos próximos compromissos dentro de 844 px, controles de gráfico com ao menos 44 px e expansão/recolhimento da lista completa de vencimentos.
+- Capturas atuais em `.impeccable/review`: desktop 1440 px, celular 390 px, claro e escuro. Dados sintéticos ficam apenas em `meus15_browser_test`.
+- Revisão visual final: `ship` no Verdict Pass das três correções do dashboard; não representa revisão visual de todas as telas. O detector executado uma vez retornou `[]`; login também passou pelo `first-viewport` em desktop e celular.
+
+Os testes de arquivos incluem HEIC real preenchido até 14 MB, prévia WebP e original byte a byte, rejeição de PDF de 21 MB e formatos forjados. Testes de banco cobrem repetição concorrente, chave alterada, rollback, titularidade, CSRF e revogação da sessão.
+
+## Limites da verificação
+
+Não houve publicação, teste de restauração de backup, teste de carga nem validação em iPhone físico/Safari. O modo escuro e o layout móvel foram exercitados no Chromium. O banco real está sem proprietário e sem dados de teste; a criação administrativa da conta está no README.

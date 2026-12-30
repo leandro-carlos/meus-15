@@ -10,3 +10,5 @@ coverage/
 playwright-report/
 test-results/
 .DS_Store
+.impeccable/hook.cache.json
+.impeccable/decision-page.png

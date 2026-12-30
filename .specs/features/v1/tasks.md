@@ -1,6 +1,6 @@
 # Plano de execução
 
-Status: em andamento. Ferramentas autorizadas no pedido: tlc-spec-driven, impeccable, frontend-design e find-skills; shell, patches, documentação oficial, Vitest e Playwright. Delegação de execução conforme tlc-spec-driven.
+Status: concluído. Implementação, gates e documentação visual finalizados. Ferramentas autorizadas no pedido: tlc-spec-driven, impeccable, frontend-design e find-skills; shell, patches, documentação oficial, Vitest e Playwright. Delegação de execução conforme tlc-spec-driven.
 
 ## Dependências e validação
 
@@ -28,3 +28,7 @@ Status: em andamento. Ferramentas autorizadas no pedido: tlc-spec-driven, impecc
 T2/T3: unitário. T4–T7: integração real. T9–T15: navegador. T1/T8/T16: configuração/documentação. Testes acompanham os módulos que verificam. Não executar testes de banco compartilhado em paralelo.
 
 Requisitos: T1/T4/T5 AUTH e INTEGRITY; T2/T3/T6 P04–P16/P19/P20; T7 P17/P18; T8–T15 P01–P20.
+
+## Entrega verificada
+
+T1–T16 implementados. Resultado dos gates, limites e evidências em `.specs/codebase/TESTING.md`. A criação do proprietário real é administrativa e permanece para o usuário, conforme o procedimento seguro do README. Publicação e restauração não foram executadas. Commits agrupam entregas coerentes de fundação, regras, API, interface/testes e documentação.
