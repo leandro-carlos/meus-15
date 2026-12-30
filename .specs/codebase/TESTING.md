@@ -29,4 +29,6 @@ Os testes de arquivos incluem HEIC real preenchido até 14 MB, prévia WebP e or
 
 Refinamento de contatos em 2026-12-30: `contacts.spec.ts` observado falhando antes da implementação e passando após a mudança. Verifica SVGs Instagram/WhatsApp/Pix/cópia, perfil informado como @usuário ou URL, telefone e links correspondentes, cópia da chave exata e chave longa sem overflow no celular, nos detalhes e na lista de fornecedores. Typecheck e build do frontend passaram. Capturas: `.impeccable/review/contacts-desktop.png` e `contacts-mobile.png`. As redes externas não foram abertas; dados sintéticos permaneceram no banco de testes.
 
+O mesmo teste foi ampliado para a confirmação de Pix em toast: posição inferior direita, preservação da posição dos valores na página, fechamento manual e automático, nova cópia e erro de clipboard. Nova execução RED→GREEN e build/typecheck passaram; nenhuma biblioteca adicional foi instalada para o toast.
+
 Não houve publicação, teste de restauração de backup, teste de carga nem validação em iPhone físico/Safari. O modo escuro e o layout móvel foram exercitados no Chromium. Os testes não inserem dados no banco real. A criação administrativa da conta está no README; o proprietário real foi configurado posteriormente por solicitação do usuário.

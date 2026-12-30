@@ -77,6 +77,9 @@ test("contatos exibem SVG e valores cadastrados nas duas telas, sem perder links
   await expect(
     pix.locator('svg[data-testid="ContentCopyOutlinedIcon"]'),
   ).toHaveCount(1);
+  const originalTop = await page
+    .getByText("Original", { exact: true })
+    .evaluate((node) => node.getBoundingClientRect().top + window.scrollY);
   await pix.click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
@@ -84,11 +87,39 @@ test("contatos exibem SVG e valores cadastrados nas duas telas, sem perder links
   await expect(
     page.getByText("Chave Pix copiada.", { exact: true }),
   ).toBeVisible();
+  const toast = page
+    .getByRole("alert")
+    .filter({ hasText: "Chave Pix copiada." });
+  const viewport = page.viewportSize()!;
+  await expect
+    .poll(async () => {
+      const box = await toast.boundingBox();
+      return (
+        !!box &&
+        box.x > viewport.width / 2 &&
+        box.y > viewport.height / 2 &&
+        viewport.width - box.x - box.width <= 32 &&
+        viewport.height - box.y - box.height <= 32
+      );
+    })
+    .toBe(true);
+  expect(
+    await page
+      .getByText("Original", { exact: true })
+      .evaluate((node) => node.getBoundingClientRect().top + window.scrollY),
+  ).toBe(originalTop);
   await page.screenshot({
     path: ".impeccable/review/contacts-desktop.png",
     fullPage: true,
     animations: "disabled",
   });
+  await toast
+    .getByRole("button", { name: "Fechar notificação", exact: true })
+    .click();
+  await expect(toast).not.toBeVisible();
+  await pix.click();
+  await expect(toast).toBeVisible();
+  await expect(toast).not.toBeVisible({ timeout: 8000 });
   await page
     .getByRole("link", { name: "Voltar para serviços e produtos", exact: true })
     .click();
@@ -134,4 +165,15 @@ test("contatos exibem SVG e valores cadastrados nas duas telas, sem perder links
     path: ".impeccable/review/contacts-mobile.png",
     animations: "disabled",
   });
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => {
+      throw new Error("Clipboard unavailable in test");
+    };
+  });
+  await card
+    .getByRole("button", { name: `Copiar chave Pix: ${longKey}`, exact: true })
+    .click();
+  await expect(
+    page.getByRole("alert").filter({ hasText: "Não foi possível copiar." }),
+  ).toBeVisible();
 });

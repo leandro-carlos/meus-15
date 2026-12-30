@@ -295,12 +295,7 @@ export default function ItemDetail() {
           </Box>
           {supplier && (
             <>
-              <SupplierContacts
-                supplier={supplier}
-                onNotice={(message, isError) =>
-                  isError ? setError(new Error(message)) : success(message)
-                }
-              />
+              <SupplierContacts supplier={supplier} />
               {supplier.pixKey && (
                 <Typography
                   sx={{

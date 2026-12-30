@@ -334,10 +334,7 @@ export default function Registries({
                           {(registry as Supplier).phone &&
                             ` · ${(registry as Supplier).phone}`}
                         </Typography>
-                        <SupplierContacts
-                          supplier={registry as Supplier}
-                          onNotice={showNotice}
-                        />
+                        <SupplierContacts supplier={registry as Supplier} />
                         {Object.entries({
                           "CPF / CNPJ": (registry as Supplier).taxId,
                           Endereço: (registry as Supplier).address,
